@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #070F1F;
+  --color-navy-900: #0B162C;
+  --color-navy-800: #132445;
+  --color-navy-700: #1D3560;
+  --color-ivory-50: #FAFAF8;
+  --color-ivory-100: #F4F2EC;
+  --color-ivory-200: #E8E4DA;
+  --color-champagne-300: #DFC48D;
+  --color-champagne-400: #C9A96E;
+  --color-champagne-500: #A98646;
+  --color-champagne-600: #8B6C32;
+  --color-charcoal-900: #181E29;
+  --color-charcoal-700: #333C4B;
+  --color-charcoal-500: #5A6475;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    color: #181E29;
+    background-color: #FAFAF8;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #A98646;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
